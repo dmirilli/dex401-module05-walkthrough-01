@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+    <flow name="scenario-2-Flow" doc:id="5ec87379-b475-4c29-83d9-4c3a26fa3e1e" >
+        <validation:is-true doc:name="Throw an Error" doc:id="c532c8cf-0c2b-4605-8d76-186e83a09c2f" message="This is the validation message!" />
+        <logger level="INFO" doc:name="Unreacheable Code" doc:id="c2af253f-aa1f-40ee-9b92-06f5c4185a73" />
+        <error-handler >
+            <on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="4c63fabe-956e-4bb7-a665-63f61452ee8e" >
+                <logger level="ERROR" doc:name="Logger" doc:id="a797ec3f-7674-4b16-8fa4-6acd148b84b7" message="This is the On Error Propagate" />
+            </on-error-propagate>
+        </error-handler>
+    </flow>
+</mule>

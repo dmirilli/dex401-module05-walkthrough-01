@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+    <flow name="scenario-1-Flow" doc:id="69f8d0cb-ecca-49e6-b48f-acefc17673e5" >
+        <validation:is-true doc:name="Throw an error" doc:id="ae80d5b9-ae0c-4d85-8c5d-610e3843b885" message="This is the validation message!" />
+        <logger level="INFO" doc:name="Unreacheable Code" doc:id="8f533cbb-25d5-4d6f-80c4-7a38c23dbd88" />
+    </flow>
+</mule>

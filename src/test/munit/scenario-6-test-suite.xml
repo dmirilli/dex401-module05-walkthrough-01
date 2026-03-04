@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="   http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd   http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd   http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="scenario-6-test-suite.xml"/>
+    <munit:test description="Test" doc:id="59c6fd03-bb76-43a7-8113-c74cc9106b99" name="scenario-6-sourceFlowTest">
+        <munit:execution>
+            <flow-ref doc:id="d2997a62-a309-440c-91d1-91c62603b815" doc:name="Flow-ref to scenario-6-sourceFlow" name="scenario-6-sourceFlow"/>
+            <logger doc:id="7816c594-b897-4ea6-891b-916a29c680f8" doc:name="This Will Execute" level="INFO"/>
+        </munit:execution>
+    </munit:test>
+
+</mule>

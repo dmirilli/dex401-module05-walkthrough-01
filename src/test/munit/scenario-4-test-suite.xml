@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="scenario-4-test-suite.xml" />
+    <munit:test name="scenario-4-sourceFlowTest" doc:id="20b2a217-c938-431b-8e1b-0fde97e5edd8" description="Test">
+        <munit:execution >
+            <try doc:name="Try" doc:id="a5e7aa1d-30ce-4229-94b2-b738ae5aca66" >
+                <flow-ref doc:name="Flow-ref to scenario-4-sourceFlow" doc:id="c7eaf5d4-b961-46d0-bc3b-d7080c09ae21" name="scenario-4-sourceFlow" />
+                <logger level="INFO" doc:name="Unreacheable Code" doc:id="65834ffa-d8bf-43c5-8a0e-023aa94ad00e" />
+                <error-handler >
+                    <on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="e0fd2e54-2206-4d65-afba-d4f99ef86bcc" >
+                        <logger level="ERROR" doc:name="Logger" doc:id="76cdbe6c-a16d-4f1b-8d03-7883acb1fd88" message="This is the error handler from munit test"/>
+                    </on-error-continue>
+                </error-handler>
+            </try>
+        </munit:execution>
+    </munit:test>
+
+</mule>

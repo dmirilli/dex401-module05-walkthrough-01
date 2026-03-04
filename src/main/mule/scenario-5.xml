@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:validation="http://www.mulesoft.org/schema/mule/validation" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd">
+    <flow name="scenario-5-sourceFlow" doc:id="561425ca-6e85-49ee-a1a3-8c3263126324" >
+        <flow-ref doc:name="Call Child Flow" doc:id="ca9c32a3-d6c9-414d-ba4c-99eb10e596d2" name="scenario-5-childFlow"/>
+        <logger level="INFO" doc:name="Unreacheable Code" doc:id="dd961f71-e441-4faa-96f0-1728f20c621e" />
+        <error-handler >
+            <on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="13ae55f2-03b1-4785-89c8-af918a1f1fa8" >
+                <logger level="ERROR" doc:name="Logger" doc:id="6802278f-fa8f-4eaa-bf88-33563a05d2c6" message="This is the On Error Continue" />
+            </on-error-continue>
+        </error-handler>
+    </flow>
+    <flow name="scenario-5-childFlow" doc:id="7bde68f4-fa83-4c35-9313-f14d62f92239" >
+        <validation:is-true doc:name="Throw an Error" doc:id="47585ef5-b661-469c-b6f2-8914f3743343" message="This is the validation message!" />
+        <logger level="INFO" doc:name="Unreacheable Code" doc:id="0383f2a4-41be-46c9-a697-34245eaa8b5d" />
+        <error-handler >
+            <on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="0fedd24b-ab36-4729-8452-edc1f05c87b9" >
+                <logger level="ERROR" doc:name="Logger" doc:id="6e119593-7d75-43ea-9c28-ffdfba363996" message="This is the On Error Propagate"/>
+            </on-error-propagate>
+        </error-handler>
+    </flow>
+</mule>
